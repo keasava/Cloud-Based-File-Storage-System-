@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>Upload Files</h1><p>Select files and upload to cloud storage</p>
+<form method="post" enctype="multipart/form-data" id="drop"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<div class="cloud">☁</div><h3>Drag &amp; Drop files here</h3><p>or</p>
+<label class="btn">Choose Files<input type="file" name="files" id="pick" multiple hidden></label></form>
+<p>Supported: PDF, images, documents, videos, ZIP (100 MB per upload)</p>{% endblock %}

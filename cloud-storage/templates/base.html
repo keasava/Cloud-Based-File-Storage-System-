@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud File Storage</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+{% if g.user %}<div class="layout"><nav><b>☁ Cloud Storage</b>
+{% for ep,label in [('dashboard','Dashboard'),('files','My Files'),('upload','Upload'),('shared','Shared Files'),('settings','Settings')] %}
+<a href="{{ url_for(ep) }}" class="{{ 'on' if request.endpoint==ep }}">{{ label }}</a>{% endfor %}
+<form method="post" action="{{ url_for('logout') }}">{{ token() }}<button>Logout</button></form></nav>
+<main><p class="hello">Hello, {{ g.user.name }}</p>{% endif %}
+{% for m in get_flashed_messages() %}<p class="flash" role="status">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}
+{% if g.user %}</main></div>{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

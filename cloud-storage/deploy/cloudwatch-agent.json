@@ -1,0 +1,7 @@
+{"agent": {"run_as_user": "root"},
+ "metrics": {"append_dimensions": {"InstanceId": "${aws:InstanceId}"},
+   "metrics_collected": {"mem": {"measurement": ["mem_used_percent"]},
+     "disk": {"measurement": ["used_percent"], "resources": ["/"]}}},
+ "logs": {"logs_collected": {"files": {"collect_list": [{
+   "file_path": "/home/ubuntu/cloud-storage/instance/app.log",
+   "log_group_name": "cloud-storage-app", "log_stream_name": "{instance_id}"}]}}}}

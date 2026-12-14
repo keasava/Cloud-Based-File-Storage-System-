@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>Shared Files</h1><p>Files you have shared with others</p>
+<div class="scroll"><table><tr><th>File Name<th>Shared With<th>Access<th>Expires On<th>Actions</tr>
+{% for s in shares %}<tr><td>{{ s.name }}<td>{{ s.email or 'Anyone with link' }}<td>{{ 'View Only' if s.access=='view' else 'Download' }}<td>{{ s.expires|date }}<td class="acts">
+<a href="{{ url_for('shared_link', token=s.token) }}">Open</a>
+<form method="post" action="{{ url_for('revoke', token=s.token) }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="btn red">Revoke</button></form></tr>
+{% else %}<tr><td colspan="5">Nothing shared yet. Share a file from My Files.</tr>{% endfor %}</table></div>{% endblock %}

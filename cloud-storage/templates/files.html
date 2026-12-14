@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}<h1>My Files</h1>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Search files..."><button class="btn">Search</button></form>
+<div class="scroll"><table><tr><th>File Name<th>Type<th>Size<th>Uploaded On<th>Actions</tr>
+{% for f in files %}<tr><td>{{ f.name }}<td>{{ ext(f.name)|upper }}<td>{{ f.size|size }}<td>{{ f.uploaded|date }}<td class="acts">
+<a class="btn" href="{{ url_for('download', fid=f.id) }}">Download</a>
+<button class="btn green" data-share="{{ url_for('share', fid=f.id) }}" data-name="{{ f.name }}">Share</button>
+<form method="post" action="{{ url_for('delete', fid=f.id) }}" data-confirm="Delete {{ f.name }}?"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="btn red">Delete</button></form></tr>
+{% else %}<tr><td colspan="5">No files found. <a href="{{ url_for('upload') }}">Upload one</a>.</tr>{% endfor %}</table></div>
+<dialog id="share"><h3>Share File</h3><p id="sname"></p><form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<input type="email" name="email" placeholder="Recipient email (optional label)">
+<select name="access"><option value="download">Download</option><option value="view">View Only</option></select>
+<button class="btn">Create Link</button></form><button data-close>Close</button></dialog>
+{% if link %}<dialog open><h3>Share Link</h3><input id="link" value="{{ link }}" readonly><p>Link will expire in 7 days</p>
+<button class="btn" data-copy>Copy Link</button> <button data-close>Close</button></dialog>{% endif %}{% endblock %}

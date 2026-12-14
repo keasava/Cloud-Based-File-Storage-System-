@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}<div class="auth">
+<section class="brand"><div class="cloud">☁</div><h1>Cloud File Storage</h1><p>Store • Access • Manage</p></section>
+<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<h2>{{ 'Create Account' if signup else 'Welcome Back!' }}</h2>
+{% if signup %}<input name="name" placeholder="Full Name" required>{% endif %}
+<input type="email" name="email" placeholder="Email Address" required>
+<input type="password" name="password" placeholder="Password" minlength="8" required>
+{% if signup %}<input type="password" name="confirm" placeholder="Confirm Password" required>
+{% else %}<label><input type="checkbox" name="remember"> Remember Me</label>{% endif %}
+<button class="btn">{{ 'Sign Up' if signup else 'Login' }}</button>
+<p>{% if signup %}Already have an account? <a href="{{ url_for('login') }}">Login</a>
+{% else %}Don’t have an account? <a href="{{ url_for('signup') }}">Sign Up</a>{% endif %}</p></form></div>{% endblock %}

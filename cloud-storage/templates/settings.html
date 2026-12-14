@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Settings</h1>
+<form method="post" class="card"><h3>Profile</h3><input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="action" value="profile">
+<label>Full Name<input name="name" value="{{ g.user.name }}" required></label>
+<label>Email Address<input type="email" name="email" value="{{ g.user.email }}" required></label><button class="btn">Update Profile</button></form>
+<form method="post" class="card"><h3>Security</h3><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<input type="password" name="current" placeholder="Current password" required><input type="password" name="new" placeholder="New password" minlength="8" required><button class="btn">Change Password</button></form>
+<div class="card"><h3>Storage</h3><p>{{ used|size }} used</p></div>{% endblock %}

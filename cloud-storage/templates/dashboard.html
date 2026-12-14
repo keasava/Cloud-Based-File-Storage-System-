@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="banner"><h1>Welcome back, {{ g.user.name.split()[0] }}! 👋</h1><p>Manage your files securely in the cloud</p></div>
+<div class="stats"><div>Total Files<b>{{ total }}</b></div><div>Storage Used<b>{{ used|size }}</b></div><div>Shared Files<b>{{ shared }}</b></div></div>
+<h3>Quick Actions</h3><div class="stats"><a class="btn" href="{{ url_for('upload') }}">Upload File</a>
+<a class="btn green" href="{{ url_for('files') }}">View Files</a><a class="btn purple" href="{{ url_for('shared') }}">Share Files</a></div>
+{% endblock %}
